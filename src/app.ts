@@ -9,6 +9,7 @@ import globalErrorHandler from "./middleware/error.middleware";
 
 import { AuthRoutes } from "./modules/auth/auth.routes";
 import { EventRoutes } from "./modules/event/event.routes";
+import { BookingRoutes } from "./modules/booking/booking.routes";
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.get("/", (req: Request, res: Response) => {
 // Application routes
 app.use("/api/v1/auth", AuthRoutes);
 app.use("/api/v1/events", EventRoutes);
+app.use("/api/v1/bookings", BookingRoutes);
 
 // Handle undefined routes
 app.use(
