@@ -1,4 +1,3 @@
-
 import express, {
   Request,
   Response,
@@ -7,11 +6,12 @@ import express, {
 
 import AppError from "./errors/AppError";
 import globalErrorHandler from "./middleware/error.middleware";
+
 import { AuthRoutes } from "./modules/auth/auth.routes";
+import { EventRoutes } from "./modules/event/event.routes";
 
 const app = express();
 
-// Parse JSON request bodies
 app.use(express.json());
 
 // Root route
@@ -22,8 +22,9 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-// Authentication routes
+// Application routes
 app.use("/api/v1/auth", AuthRoutes);
+app.use("/api/v1/events", EventRoutes);
 
 // Handle undefined routes
 app.use(
