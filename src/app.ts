@@ -1,5 +1,13 @@
 
-import express, { Request, Response } from "express";
+import express, {
+  Request,
+  Response,
+  NextFunction,
+} from "express";
+
+import AppError from "./errors/AppError";
+import globalErrorHandler from "./middleware/error.middleware";
+import { AuthRoutes } from "./modules/auth/auth.routes";
 
 const app = express();
 
@@ -13,5 +21,18 @@ app.get("/", (req: Request, res: Response) => {
     message: "Welcome to EventHive API",
   });
 });
+
+// Authentication routes
+app.use("/api/v1/auth", AuthRoutes);
+
+// Handle undefined routes
+app.use(
+  (req: Request, res: Response, next: NextFunction) => {
+    next(new AppError(404, "Route not found"));
+  }
+);
+
+// Global error handler
+app.use(globalErrorHandler);
 
 export default app;
