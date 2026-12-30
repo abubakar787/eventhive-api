@@ -149,8 +149,13 @@ const getUserBookings = async (
     `,
     [userId]
   );
-
-  return result.rows;
+return result.rows.map((booking) => ({
+  ...booking,
+  event: {
+    ...booking.event,
+    date: new Date(booking.event.date).toISOString(),
+  },
+}));
 };
 
 // Cancel a booking

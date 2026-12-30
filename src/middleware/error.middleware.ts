@@ -39,10 +39,15 @@ const globalErrorHandler = (
     error.status === 400
   ) {
     res.status(400).json({
-      success: false,
+  success: false,
+  message: "Validation Error",
+  errors: [
+    {
+      field: "body",
       message: "Invalid JSON request body",
-    });
-
+    },
+  ],
+});
     return;
   }
 
