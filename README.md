@@ -6,7 +6,7 @@ EventHive is a REST API for managing public events and reserving tickets. Organi
 **Repository:** https://github.com/abubakar787/eventhive-api  
 **Live API:** https://eventhive-api-gtnn.onrender.com/
 
-**Interview video:** [Add the public Google Drive or unlisted YouTube link after recording]
+**Interview video:** https://drive.google.com/file/d/1as5xwZWJ54r8ctDhXys-lmBffzRpXaLI/view?usp=sharing
 
 ## Technology
 
